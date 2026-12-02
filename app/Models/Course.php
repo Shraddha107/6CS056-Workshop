@@ -7,9 +7,19 @@ use Illuminate\Database\Eloquent\Model;
 class Course extends Model
 {
     protected $fillable = [
-        'code',
-        'title',
-        'credits',
+        'name',
         'description',
+        'duration',
+        'fee',
+        'difficulty',
+        'is_active',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'fee' => 'decimal:2',
+            'is_active' => 'boolean',
+        ];
+    }
 }
