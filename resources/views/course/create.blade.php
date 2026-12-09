@@ -10,40 +10,23 @@
     <form action="{{ route('courses.store') }}" method="POST">
         @csrf
         <div>
-            <label for="name">Name</label>
-            <input type="text" id="name" name="name" value="{{ old('name') }}">
+            <label for="code">Code</label>
+            <input type="text" id="code" name="code" value="{{ old('code') }}">
+        </div>
+        <br>
+        <div>
+            <label for="title">Title</label>
+            <input type="text" id="title" name="title" value="{{ old('title') }}">
+        </div>
+        <br>
+        <div>
+            <label for="credits">Credits</label>
+            <input type="number" id="credits" name="credits" value="{{ old('credits') }}">
         </div>
         <br>
         <div>
             <label for="description">Description</label>
             <textarea id="description" name="description">{{ old('description') }}</textarea>
-        </div>
-        <br>
-        <div>
-            <label for="duration">Duration</label>
-            <input type="text" id="duration" name="duration" value="{{ old('duration') }}">
-        </div>
-        <br>
-        <div>
-            <label for="fee">Fee</label>
-            <input type="text" id="fee" name="fee" value="{{ old('fee') }}">
-        </div>
-        <br>
-        <div>
-            <label for="difficulty">Difficulty</label>
-            <select id="difficulty" name="difficulty">
-                @foreach(['Easy', 'Medium', 'Hard'] as $level)
-                    <option value="{{ $level }}" {{ old('difficulty') === $level ? 'selected' : '' }}>
-                        {{ $level }}
-                    </option>
-                @endforeach
-            </select>
-        </div>
-        <br>
-        <div>
-            <input type="hidden" name="is_active" value="0">
-            <input type="checkbox" id="is_active" name="is_active" value="1" {{ old('is_active', true) ? 'checked' : '' }}>
-            <label for="is_active">Active</label>
         </div>
         <br>
         <button type="submit">Create Course</button>

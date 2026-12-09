@@ -32,7 +32,7 @@ class CourseController extends Controller
 
         return redirect()
             ->route('courses.index')
-            ->with('success', "Course {$course->name} created successfully!");
+            ->with('success', "Course {$course->title} created successfully!");
     }
 
     public function show(Course $course)
