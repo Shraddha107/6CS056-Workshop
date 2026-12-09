@@ -9,12 +9,10 @@ class Course extends Model
 {
     protected $fillable = [
         'user_id',
-        'name',
+        'code',
+        'title',
+        'credits',
         'description',
-        'duration',
-        'fee',
-        'difficulty',
-        'is_active',
     ];
 
     protected function casts(): array
