@@ -74,4 +74,34 @@ class CourseController extends Controller
             ->route('courses.index')
             ->with('success', 'Course deleted successfully!');
     }
+
+    public function search(Request $request)
+    {
+        $search = trim((string) $request->input('search', ''));
+        $user = $request->user();
+
+        $query = $user->role === 'admin'
+            ? Course::query()
+            : $user->courses()->getQuery();
+
+        if ($search !== '') {
+            $query->where(function ($q) use ($search) {
+                $q->where('title', 'like', '%' . $search . '%')
+                    ->orWhere('code', 'like', '%' . $search . '%');
+            });
+        }
+
+        $courses = $query->latest()->get()->map(function ($course) use ($user) {
+            return [
+                'id' => $course->id,
+                'code' => $course->code,
+                'title' => $course->title,
+                'credits' => $course->credits,
+                'description' => $course->description,
+                'can_manage' => $user->can('manage-course', $course),
+            ];
+        });
+
+        return response()->json($courses);
+    }
 }
